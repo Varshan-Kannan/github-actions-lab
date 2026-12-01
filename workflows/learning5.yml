@@ -1,0 +1,11 @@
+name: Ex-5 - Without Checkout
+
+on: push
+
+jobs:
+  files:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: List files
+        run: ls -la

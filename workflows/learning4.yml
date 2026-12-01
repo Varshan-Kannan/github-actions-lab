@@ -1,0 +1,15 @@
+name: Ex-4 - Manual Workflow
+
+on:
+    workflow_dispatch:
+    push:
+        branches:
+          - main
+
+jobs:
+  manual:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Display Message
+        run: echo "Workflow started manually"

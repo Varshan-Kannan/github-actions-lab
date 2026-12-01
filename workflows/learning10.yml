@@ -1,0 +1,19 @@
+name: Example 11 - Security Gate
+
+on: push
+
+jobs:
+  ssecurity-gate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Security Verification
+        env:
+          LAB_PASSWORD: ${{ secrets.LAB_PASSWORD }}
+        run: |
+          if [ -n "$LAB_PASSWORD" ]; then
+            echo "Secret is available"
+          else
+            echo "Secret is not available"
+            exit 1
+          fi

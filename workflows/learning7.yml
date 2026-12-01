@@ -1,0 +1,19 @@
+name: Example 7 - Github Secrets
+
+on: push
+
+jobs:
+  secret-demo:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Verify Secret availability
+        env:
+          LAB_PASSWORD: ${{ secrets.LAB_PASSWORD }}
+        run: |
+          if [ -n "$LAB_PASSWORD" ]; then
+            echo "Secret is available"
+          else
+            echo "Secret is not available"
+            exit 1
+          fi

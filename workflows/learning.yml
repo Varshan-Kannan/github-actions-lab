@@ -1,0 +1,26 @@
+name: Ex-2 - Multiple Commands
+
+on: push
+
+jobs:
+  system-info:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Display Message
+        run: echo "Learning GitHub Actions"
+
+      - name: Display current directory
+        run: pwd
+
+      - name: Display OS
+        run: uname -a
+
+      - name: Display Git Version
+        run: git --version
+
+      - name: Exec multiple cmd
+        run: |
+          echo cmd 1
+          echo cmd 2
+          echo cmd 3

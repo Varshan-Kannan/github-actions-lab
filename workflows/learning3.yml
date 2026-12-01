@@ -1,0 +1,14 @@
+name: Ex-3 - Automatic Trigger
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  automatic:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Display Message
+        run: echo "New Changes received"
